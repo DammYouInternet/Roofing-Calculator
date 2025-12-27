@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roofing Estimator Pro | Contractor Grade Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Space Mono (Industrial) and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-area">
+                <span class="icon">📐</span>
+                <h1>ROOFING ESTIMATOR <span class="badge">PRO</span></h1>
+            </div>
+            <button id="print-btn" class="btn-secondary" onclick="window.print()">
+                🖨️ Print Quote
+            </button>
+        </header>
+
+        <main>
+            <!-- INPUTS COLUMN -->
+            <section class="panel inputs-panel">
+                <h2><span class="step-num">01</span> Project Specs</h2>
+
+                <!-- Helper Diagram -->
+                <div class="blueprint-container">
+                    <div class="blueprint-box">
+                        <div class="dim-line dim-width"><span>30ft</span></div>
+                        <div class="dim-line dim-length"><span>50ft</span></div>
+                        <div class="roof-ridge"></div>
+                    </div>
+                    <div class="blueprint-legend">
+                        <small>Top-Down View (Footprint)</small>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>House Footprint</label>
+                    <div class="dual-inputs">
+                        <div class="input-wrapper">
+                            <span>L</span>
+                            <input type="number" id="length" value="50" min="1">
+                            <span class="unit">ft</span>
+                        </div>
+                        <div class="input-wrapper">
+                            <span>W</span>
+                            <input type="number" id="width" value="30" min="1">
+                            <span class="unit">ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Roof Pitch (Slope)</label>
+                    <div class="pitch-selector">
+                        <div class="visual-roof">
+                            <div id="roof-angle" class="triangle"></div>
+                            <span id="pitch-display">6/12</span>
+                        </div>
+                        <input type="range" id="pitch" min="0" max="12" value="6" step="1">
+                        <div class="range-labels">
+                            <span>Flat</span>
+                            <span>Standard</span>
+                            <span>Steep</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Overhangs</label>
+                    <div class="range-wrapper">
+                        <input type="range" id="overhang" min="0" max="24" value="12" step="6">
+                        <span id="overhang-val" class="val-badge">12"</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Waste Factor</label>
+                    <div class="range-wrapper">
+                        <input type="range" id="waste" min="0" max="20" value="10" step="5">
+                        <span id="waste-val" class="val-badge">10%</span>
+                    </div>
+                    <small class="hint">5% Simple • 10% Standard • 15% Complex</small>
+                </div>
+
+                <div class="input-group">
+                    <label>Price per Bundle</label>
+                    <div class="input-wrapper currency">
+                        <span>$</span>
+                        <input type="number" id="price" value="35.00" step="0.50">
+                    </div>
+                </div>
+            </section>
+
+            <!-- RESULTS COLUMN -->
+            <section class="panel results-panel">
+                <h2><span class="step-num">02</span> Bill of Materials</h2>
+
+                <div class="summary-card">
+                    <div class="label">Total Roof Area</div>
+                    <div class="value-large">
+                        <span id="total-sqft">0</span> <span class="unit">sq ft</span>
+                    </div>
+                    <div class="sub-value">= <span id="total-squares">0</span> Squares</div>
+                </div>
+
+                <div class="bom-grid">
+                    <div class="bom-item">
+                        <div class="bom-header">
+                            <span class="bom-icon">🧱</span>
+                            <h3>Shingles</h3>
+                        </div>
+                        <div class="bom-data">
+                            <span id="bundles-count" class="highlight">0</span>
+                            <span class="bom-unit">Bundles</span>
+                        </div>
+                        <p class="bom-desc">Based on 33.3 sq ft/bundle</p>
+                    </div>
+
+                    <div class="bom-item">
+                        <div class="bom-header">
+                            <span class="bom-icon">📜</span>
+                            <h3>Underlayment</h3>
+                        </div>
+                        <div class="bom-data">
+                            <span id="underlayment-count">0</span>
+                            <span class="bom-unit">Rolls</span>
+                        </div>
+                        <p class="bom-desc">Synthetic (10 sq/roll)</p>
+                    </div>
+
+                    <div class="bom-item">
+                        <div class="bom-header">
+                            <span class="bom-icon">🔩</span>
+                            <h3>Roofing Nails</h3>
+                        </div>
+                        <div class="bom-data">
+                            <span id="nails-count">0</span>
+                            <span class="bom-unit">Boxes</span>
+                        </div>
+                        <p class="bom-desc">Standard coil/box size</p>
+                    </div>
+
+                    <div class="bom-item">
+                        <div class="bom-header">
+                            <span class="bom-icon">🎢</span>
+                            <h3>Hip & Ridge</h3>
+                        </div>
+                        <div class="bom-data">
+                            <span id="ridge-bundles">0</span>
+                            <span class="bom-unit">Bundles</span>
+                        </div>
+                        <p class="bom-desc">For caps & peaks</p>
+                    </div>
+
+                    <div class="bom-item">
+                        <div class="bom-header">
+                            <span class="bom-icon">💧</span>
+                            <h3>Drip Edge</h3>
+                        </div>
+                        <div class="bom-data">
+                            <span id="drip-edge-count">0</span>
+                            <span class="bom-unit">Pc (10')</span>
+                        </div>
+                        <p class="bom-desc">Perimeter protection</p>
+                    </div>
+
+                    <div class="bom-item">
+                        <div class="bom-header">
+                            <span class="bom-icon">🧊</span>
+                            <h3>Ice & Water</h3>
+                        </div>
+                        <div class="bom-data">
+                            <span id="ice-water-count">0</span>
+                            <span class="bom-unit">Rolls</span>
+                        </div>
+                        <p class="bom-desc">Valleys & Eaves</p>
+                    </div>
+                </div>
+
+                <div class="cost-estimate">
+                    <div class="label">Estimated Material Cost</div>
+                    <div class="value-huge" id="total-cost">$0.00</div>
+                    <small>Does not include labor or disposal</small>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Affiliate / Monetization -->
+        <section class="affiliate-bar">
+            <h3>Contractor Essentials</h3>
+            <div class="gear-grid">
+                <a href="#" class="gear-item" onclick="return false;">
+                    <div class="gear-icon">🔫</div>
+                    <h4>Coil Nailer</h4>
+                    <p>Hitachi/Metabo NV45AB2</p>
+                    <span class="btn-shop">View on Amazon</span>
+                </a>
+                <a href="#" class="gear-item" onclick="return false;">
+                    <div class="gear-icon">🦺</div>
+                    <h4>Safety Kit</h4>
+                    <p>Compliance in a Bucket</p>
+                    <span class="btn-shop">View on Amazon</span>
+                </a>
+                <a href="#" class="gear-item" onclick="return false;">
+                    <div class="gear-icon">🪜</div>
+                    <h4>Roofing Ladder</h4>
+                    <p>Werner Extension</p>
+                    <span class="btn-shop">View on Amazon</span>
+                </a>
+                <a href="#" class="gear-item" onclick="return false;">
+                    <div class="gear-icon">🧭</div>
+                    <h4>Pitch Gauge</h4>
+                    <p>Analog slope finder</p>
+                    <span class="btn-shop">View on Amazon</span>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <div class="print-only-footer">
+                <div class="signature-line">
+                    <span>Authorized Signature</span>
+                    <div class="line"></div>
+                </div>
+                <div class="signature-line">
+                    <span>Date</span>
+                    <div class="line"></div>
+                </div>
+            </div>
+            <p class="screen-only">Built with Roofing Estimator Pro</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

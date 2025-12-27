@@ -1,0 +1,574 @@
+:root {
+    --bg-dark: #0a192f;
+    --panel-bg: #112240;
+    --text-main: #ccd6f6;
+    --text-muted: #8892b0;
+    --accent: #ff6b35;
+    /* Safety Orange */
+    --accent-dim: rgba(255, 107, 53, 0.1);
+    --border: #233554;
+    --font-mono: 'Space Mono', monospace;
+    --font-sans: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 2rem;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 1.5rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+h1 {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.badge {
+    background: var(--accent);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    vertical-align: middle;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--text-muted);
+    color: var(--text-main);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Main Layout */
+main {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+}
+
+/* Panels */
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+h2 {
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.step-num {
+    color: var(--accent);
+    margin-right: 0.5rem;
+}
+
+/* Blueprint Visualization */
+.blueprint-container {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 107, 53, 0.05);
+    /* Slight orange tint */
+    border: 1px dashed var(--text-muted);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.blueprint-box {
+    width: 200px;
+    height: 120px;
+    border: 2px solid var(--text-main);
+    position: relative;
+    margin-bottom: 0.5rem;
+    background: var(--bg-dark);
+}
+
+.roof-ridge {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--text-muted);
+    border-bottom: 1px dashed var(--bg-dark);
+    /* Dashed ridge effect */
+}
+
+.dim-line {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dim-line span {
+    background: var(--bg-dark);
+    padding: 0 4px;
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+}
+
+.dim-width {
+    left: -25px;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    border-right: 1px solid var(--accent);
+}
+
+.dim-width::before,
+.dim-width::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    width: 8px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.dim-width::before {
+    top: 0;
+}
+
+.dim-width::after {
+    bottom: 0;
+}
+
+.dim-width span {
+    transform: rotate(-90deg);
+}
+
+.dim-length {
+    bottom: -25px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    border-top: 1px solid var(--accent);
+}
+
+.dim-length::before,
+.dim-length::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    width: 1px;
+    height: 8px;
+    background: var(--accent);
+}
+
+.dim-length::before {
+    left: 0;
+}
+
+.dim-length::after {
+    right: 0;
+}
+
+.blueprint-legend {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    opacity: 0.8;
+}
+
+/* Inputs */
+.input-group {
+    margin-bottom: 2rem;
+}
+
+label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-main);
+}
+
+.dual-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.input-wrapper {
+    position: relative;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.input-wrapper span {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.input-wrapper input {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    width: 100%;
+    padding: 0.8rem;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    text-align: right;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+}
+
+/* Visual Pitch Selector */
+.pitch-selector {
+    background: var(--bg-dark);
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-align: center;
+}
+
+.visual-roof {
+    height: 100px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 1rem;
+    position: relative;
+    border-bottom: 2px dashed var(--border);
+}
+
+.triangle {
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 40px solid var(--accent);
+    /* Height changes via JS */
+    transition: border-bottom-width 0.3s ease;
+}
+
+#pitch-display {
+    position: absolute;
+    top: 0;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-weight: bold;
+}
+
+input[type=range] {
+    width: 100%;
+    margin: 1rem 0;
+    accent-color: var(--accent);
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.val-badge {
+    float: right;
+    color: var(--accent);
+    font-family: var(--font-mono);
+}
+
+/* Bill of Materials (BOM) Grid */
+.summary-card {
+    background: var(--bg-dark);
+    padding: 1.5rem;
+    border-radius: 6px;
+    text-align: center;
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--accent);
+}
+
+.value-large {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.unit {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.bom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.bom-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    border-radius: 6px;
+}
+
+.bom-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.bom-header h3 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+.bom-data {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+}
+
+.highlight {
+    color: var(--accent);
+}
+
+.bom-unit {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.bom-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    opacity: 0.6;
+    margin-top: 0.5rem;
+}
+
+.cost-estimate {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--border);
+    text-align: right;
+}
+
+.value-huge {
+    font-size: 3rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* PRINT STYLES (Clean Quote) */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+
+    .app-container {
+        display: block;
+        max-width: none;
+        padding: 0;
+    }
+
+    header {
+        border-bottom: 2px solid black;
+    }
+
+    .btn-secondary,
+    .inputs-panel,
+    .affiliate-bar,
+    .screen-only {
+        display: none !important;
+    }
+
+    main {
+        display: block;
+    }
+
+    .panel {
+        border: none;
+        background: transparent;
+        padding: 0;
+    }
+
+    .results-panel {
+        display: block;
+    }
+
+    .results-panel h2 {
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+        color: black;
+    }
+
+    /* Reveal inputs as spec list */
+    .inputs-panel {
+        display: block !important;
+        /* Override hide */
+        border-bottom: 1px solid #eee;
+        margin-bottom: 2rem;
+    }
+
+    /* But hide the actual form controls, show text */
+    /* This requires a slightly different approach for print friendly inputs if we want to show stats */
+    /* For simplicity, we'll just show the BOM */
+
+    .summary-card {
+        border: 1px solid black;
+        background: white;
+        color: black;
+    }
+
+    .value-large,
+    .bom-data,
+    .value-huge {
+        color: black;
+    }
+
+    .bom-item {
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .print-only-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 4rem;
+        padding-top: 2rem;
+    }
+
+    .signature-line {
+        width: 40%;
+    }
+
+    .line {
+        border-bottom: 1px solid black;
+        margin-top: 3rem;
+    }
+}
+
+.print-only-footer {
+    display: none;
+}
+
+/* Affiliate Bar */
+.affiliate-bar {
+    margin-top: 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.affiliate-bar h3 {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.gear-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.gear-item {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.gear-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.gear-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.gear-item h4 {
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.gear-item p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+}
