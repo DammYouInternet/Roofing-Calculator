@@ -127,7 +127,8 @@ h2 {
     height: 120px;
     border: 2px solid var(--text-main);
     position: relative;
-    margin-bottom: 0.5rem;
+    margin-bottom: 2.5rem;
+    /* Increased margin to prevent overlap */
     background: var(--bg-dark);
 }
 
